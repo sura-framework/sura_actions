@@ -1,0 +1,16 @@
+orbit_point_lifecycle_action_node:
+  ros__parameters:
+    frame_id: world_ned
+    planned_radius: 2.0
+    orbit_speed: 0.2
+    max_radial_speed: 0.2
+    max_vertical_speed: 0.2
+    max_yaw_rate: 0.5
+    gains:
+      radial: 0.5
+      vertical: 0.7
+      yaw: 0.8
+    radial_tolerance: 0.2
+    depth_tolerance: 0.1
+    yaw_tolerance: 0.1
+    timeout: 1000000000.0

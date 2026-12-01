@@ -35,6 +35,9 @@ def generate_launch_description():
         "config",
         "path_manager.yaml",
     )
+    default_orbit_point_config_file = os.path.join(
+        package_share, "config", "orbit_point.yaml"
+    )
 
     robot_namespace = LaunchConfiguration("robot_namespace")
     robot_family = LaunchConfiguration("robot_family")
@@ -64,6 +67,9 @@ def generate_launch_description():
     )
     follow_path_action_name = PythonExpression(
         ["'", namespace_prefix, "' + '/actions/follow_path'"]
+    )
+    orbit_point_action_name = PythonExpression(
+        ["'", namespace_prefix, "' + '/actions/orbit_point'"]
     )
     navigator_topic = PythonExpression(["'", namespace_prefix, "' + '/navigator/navigation'"])
     arbitrator_wrench_topic = PythonExpression(
@@ -121,6 +127,10 @@ def generate_launch_description():
             DeclareLaunchArgument(
                 "path_manager_config_file",
                 default_value=default_path_manager_config_file,
+            ),
+            DeclareLaunchArgument(
+                "orbit_point_config_file",
+                default_value=default_orbit_point_config_file,
             ),
             DeclareLaunchArgument("default_depth_tolerance", default_value="0.10"),
             DeclareLaunchArgument("default_timeout", default_value="30.0"),
@@ -255,6 +265,30 @@ def generate_launch_description():
                             misalignment_slowdown_yaw,
                             value_type=float,
                         ),
+                    },
+                ],
+            ),
+            LifecycleNode(
+                package="sura_actions",
+                executable="orbit_point_lifecycle_action_node",
+                condition=is_auv,
+                name="orbit_point_lifecycle_action_node",
+                namespace="",
+                output="screen",
+                parameters=[
+                    LaunchConfiguration("orbit_point_config_file"),
+                    {
+                        "robot_namespace": robot_namespace,
+                        "action_name": orbit_point_action_name,
+                        "navigator_topic": navigator_topic,
+                        "arbitrator_velocity_topic": arbitrator_velocity_topic,
+                        "clear_controller_intents_service": clear_controller_intents_service,
+                        "set_control_mode_service": set_control_mode_service,
+                        "navigator_timeout": ParameterValue(navigator_timeout, value_type=float),
+                        "mode_request_timeout": ParameterValue(
+                            mode_request_timeout, value_type=float
+                        ),
+                        "control_loop_rate": ParameterValue(control_loop_rate, value_type=float),
                     },
                 ],
             ),

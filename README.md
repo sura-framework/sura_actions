@@ -6,7 +6,7 @@ para ambas familias.
 
 | `robot_family` | Servidores |
 | --- | --- |
-| `underwater` | Surface, GoToDepth, GoToPose AUV y FollowPath AUV |
+| `underwater` | Surface, GoToDepth, GoToPose AUV, FollowPath AUV y OrbitPoint |
 | `surface` | GoToPose USV y FollowPath USV |
 
 Los ejemplos usan `cirtesub` para el AUV y `blueboat` para el USV. Ejecuta
@@ -199,7 +199,48 @@ ros2 action send_goal /cirtesub/actions/go_to_pose \
 `holonomic: true` permite velocidad lateral; `false` usa navegación no
 holonómica. Los valores omitidos se toman de `config/go_to_pose.yaml`.
 
+## AUV: OrbitPoint
+
+La acción se aproxima a la circunferencia horizontal centrada en `center`,
+ajusta la profundidad a `center.z` y completa una vuelta en sentido antihorario
+mirando hacia el centro. Necesita un AUV con control de velocidad lateral.
+Los límites y tolerancias están en `config/orbit_point.yaml`. Al terminar,
+cancelar o fallar, envía velocidad cero, libera la intención de control y
+desactiva el nodo lifecycle.
+En RViz, usa `world_ned` como Fixed Frame y añade un display
+`InteractiveMarkers` con namespace
+`/cirtesub/actions/orbit_point/interactive_marker`. Al configurar el
+nodo aparecen el centro (arrastra sus ejes X, Y y Z) y el radio (arrastra
+el punto del borde por el eje X). Solo se editan mientras está `inactive`.
+
+```bash
+ros2 lifecycle set /orbit_point_lifecycle_action_node configure
+ros2 lifecycle set /orbit_point_lifecycle_action_node activate
+ros2 action send_goal /cirtesub/actions/orbit_point \
+  sura_actions/action/OrbitPoint \
+  "{center: {x: 2.0, y: 1.0, z: -1.5}, radius: 2.0}" --feedback
+```
+
+Para ejecutar lo planificado en RViz, activa el nodo y envía:
+
+```bash
+ros2 action send_goal /cirtesub/actions/orbit_point \
+  sura_actions/action/OrbitPoint "{use_planned_orbit: true}" --feedback
+```
+
 ## AUV: crear, guardar, cargar y ejecutar un path
+
+Para visualizar `netinspection_path.xml` sin ejecutar el robot, publica sus
+ocho setpoints con:
+
+```bash
+ros2 run sura_actions publish_netinspection_path.py
+```
+
+La configuración `sura_bringup/config/cirtesub.rviz` muestra el `Path` en
+`/cirtesub/netinspection_path/path` y las esferas numeradas con flechas de yaw
+en `/cirtesub/netinspection_path/setpoints`. Usa `world_ned` como Fixed Frame.
+El publicador admite `--path-file` y `--robot-namespace` para otro XML o robot.
 
 Configurar el editor:
 

@@ -1,0 +1,14 @@
+# Center in the configured world_ned frame. One counterclockwise revolution
+# in the XY plane at center.z, with the vehicle heading toward the center.
+geometry_msgs/Point center
+float64 radius
+# Use the center and radius edited in RViz while the lifecycle node is inactive.
+bool use_planned_orbit
+---
+bool success
+string message
+---
+float64 progress
+float64 radial_error
+float64 yaw_error
+string state

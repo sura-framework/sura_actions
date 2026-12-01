@@ -30,6 +30,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "action/FollowPath.action"
   "action/GoToPoseUsv.action"
   "action/FollowPathUsv.action"
+  "action/OrbitPoint.action"
   "srv/AddWaypoint.srv"
   "srv/AddWaypointUsv.srv"
   "srv/PathFile.srv"
@@ -91,6 +92,13 @@ target_link_libraries(sura_control_manager_node
 add_executable(go_to_pose_lifecycle_action_node
   src/auv/go_to_pose_lifecycle_action_server.cpp
 )
+
+add_executable(orbit_point_lifecycle_action_node src/auv/orbit_point_lifecycle_action_server.cpp)
+target_include_directories(orbit_point_lifecycle_action_node PRIVATE include)
+ament_target_dependencies(orbit_point_lifecycle_action_node
+  geometry_msgs interactive_markers lifecycle_msgs nav_msgs rclcpp rclcpp_action
+  rclcpp_lifecycle sura_msgs visualization_msgs)
+target_link_libraries(orbit_point_lifecycle_action_node "${cpp_typesupport_target}")
 target_include_directories(go_to_pose_lifecycle_action_node
   PRIVATE
     include
@@ -149,6 +157,7 @@ install(
   TARGETS
     go_to_depth_lifecycle_action_node
     go_to_pose_lifecycle_action_node
+    orbit_point_lifecycle_action_node
     path_manager_lifecycle_node
     surface_action_node
     sura_control_manager_node
@@ -170,6 +179,11 @@ install(
 install(
   DIRECTORY launch/
   DESTINATION share/${PROJECT_NAME}/launch
+)
+
+install(
+  PROGRAMS scripts/publish_netinspection_path.py
+  DESTINATION lib/${PROJECT_NAME}
 )
 
 ament_export_dependencies(rosidl_default_runtime)

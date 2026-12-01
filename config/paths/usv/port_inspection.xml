@@ -1,0 +1,13 @@
+<path frame_id="world_ned">
+    <!-- BlueBoat seabed survey at the water surface: two initial parallel passes, then the existing inspection route. -->
+    <waypoint index="0" x="20.0" y="-45.0" z="0.1" yaw="-1.5707963267948966" />
+    <waypoint index="1" x="20.0" y="-76.0" z="0.1" yaw="3.141592653589793" />
+    <waypoint index="2" x="14.0" y="-76.0" z="0.1" yaw="1.5707963267948966" />
+    <waypoint index="3" x="14.0" y="-45.0" z="0.1" yaw="3.141592653589793" />
+    <waypoint index="4" x="8.0" y="-45.0" z="0.1" yaw="-1.5707963267948966" />
+    <waypoint index="5" x="8.0" y="-76.0" z="0.1" yaw="3.141592653589793" />
+    <waypoint index="6" x="2.0" y="-76.0" z="0.1" yaw="1.5707963267948966" />
+    <waypoint index="7" x="2.0" y="-45.0" z="0.1" yaw="3.141592653589793" />
+    <waypoint index="8" x="-4.0" y="-45.0" z="0.1" yaw="-1.5707963267948966" />
+    <waypoint index="9" x="-4.0" y="-76.0" z="0.1" yaw="-1.5707963267948966" />
+</path>

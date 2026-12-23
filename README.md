@@ -36,14 +36,15 @@ ros2 launch sura_actions actions.launch.py robot_namespace:=blueboat robot_famil
 ros2 launch sura_actions actions.launch.py robot_namespace:=cirtesub robot_family:=underwater
 ```
 
+Todos los nodos arrancan dentro del namespace del robot (`/<robot_namespace>/...`).
 Los servidores lifecycle arrancan en `unconfigured`. Consulta su estado con:
 
 ```bash
 ros2 lifecycle nodes
-ros2 lifecycle get /go_to_pose_usv_lifecycle_action_node
-ros2 lifecycle get /path_follower_usv_lifecycle_node
-ros2 lifecycle get /go_to_pose_lifecycle_action_node
-ros2 lifecycle get /path_manager_lifecycle_node
+ros2 lifecycle get /blueboat/go_to_pose_usv_lifecycle_action_node
+ros2 lifecycle get /blueboat/path_follower_usv_lifecycle_node
+ros2 lifecycle get /cirtesub/go_to_pose_lifecycle_action_node
+ros2 lifecycle get /cirtesub/path_manager_lifecycle_node
 ```
 
 `configure` crea las acciones, servicios y markers y deja el nodo en
@@ -55,8 +56,8 @@ ros2 lifecycle get /path_manager_lifecycle_node
 Configurar y activar:
 
 ```bash
-ros2 lifecycle set /go_to_pose_usv_lifecycle_action_node configure
-ros2 lifecycle set /go_to_pose_usv_lifecycle_action_node activate
+ros2 lifecycle set /blueboat/go_to_pose_usv_lifecycle_action_node configure
+ros2 lifecycle set /blueboat/go_to_pose_usv_lifecycle_action_node activate
 ```
 
 Enviar una pose XY/yaw explícita (`theta` está en radianes):
@@ -77,7 +78,7 @@ Para planificar con RViz, configura el nodo y déjalo en `inactive`. Usa
 Mueve `go_to_pose_goal`, activa el nodo y ejecuta la pose planificada:
 
 ```bash
-ros2 lifecycle set /go_to_pose_usv_lifecycle_action_node activate
+ros2 lifecycle set /blueboat/go_to_pose_usv_lifecycle_action_node activate
 ros2 action send_goal /blueboat/actions/go_to_pose \
   sura_actions/action/GoToPoseUsv "{use_planned_pose: true}" --feedback
 ```
@@ -91,13 +92,13 @@ Los campos numéricos a cero toman los valores de `config/go_to_pose_usv.yaml`.
 Configura el editor y déjalo en `inactive`:
 
 ```bash
-ros2 lifecycle set /path_follower_usv_lifecycle_node configure
+ros2 lifecycle set /blueboat/path_follower_usv_lifecycle_node configure
 ```
 
 Si ya estaba activo:
 
 ```bash
-ros2 lifecycle set /path_follower_usv_lifecycle_node deactivate
+ros2 lifecycle set /blueboat/path_follower_usv_lifecycle_node deactivate
 ```
 
 Añadir waypoints:
@@ -144,7 +145,7 @@ waypoint. Para ejecutar el XML, activa el servidor e indica siempre
 `path_file`; cargarlo previamente con el servicio no sustituye ese campo:
 
 ```bash
-ros2 lifecycle set /path_follower_usv_lifecycle_node activate
+ros2 lifecycle set /blueboat/path_follower_usv_lifecycle_node activate
 
 ros2 action send_goal /blueboat/actions/follow_path \
   sura_actions/action/FollowPathUsv \
@@ -170,8 +171,8 @@ alcanza XY y después alinea el yaw final. Los valores a cero usan
 Configurar y activar:
 
 ```bash
-ros2 lifecycle set /go_to_pose_lifecycle_action_node configure
-ros2 lifecycle set /go_to_pose_lifecycle_action_node activate
+ros2 lifecycle set /cirtesub/go_to_pose_lifecycle_action_node configure
+ros2 lifecycle set /cirtesub/go_to_pose_lifecycle_action_node activate
 ```
 
 Enviar una pose explícita:
@@ -191,7 +192,7 @@ Para usar el marker, configura el nodo y déjalo en `inactive`. En RViz añade:
 Después de moverlo:
 
 ```bash
-ros2 lifecycle set /go_to_pose_lifecycle_action_node activate
+ros2 lifecycle set /cirtesub/go_to_pose_lifecycle_action_node activate
 ros2 action send_goal /cirtesub/actions/go_to_pose \
   sura_actions/action/GoToPose "{}" --feedback
 ```
@@ -214,8 +215,8 @@ nodo aparecen el centro (arrastra sus ejes X, Y y Z) y el radio (arrastra
 el punto del borde por el eje X). Solo se editan mientras está `inactive`.
 
 ```bash
-ros2 lifecycle set /orbit_point_lifecycle_action_node configure
-ros2 lifecycle set /orbit_point_lifecycle_action_node activate
+ros2 lifecycle set /cirtesub/orbit_point_lifecycle_action_node configure
+ros2 lifecycle set /cirtesub/orbit_point_lifecycle_action_node activate
 ros2 action send_goal /cirtesub/actions/orbit_point \
   sura_actions/action/OrbitPoint \
   "{center: {x: 2.0, y: 1.0, z: -1.5}, radius: 2.0}" --feedback
@@ -245,7 +246,7 @@ El publicador admite `--path-file` y `--robot-namespace` para otro XML o robot.
 Configurar el editor:
 
 ```bash
-ros2 lifecycle set /path_manager_lifecycle_node configure
+ros2 lifecycle set /cirtesub/path_manager_lifecycle_node configure
 ```
 
 Añadir waypoints XYZ/yaw:
@@ -282,7 +283,7 @@ Estos servicios requieren el nodo `inactive`. En RViz usa:
 Ejecutar el fichero guardado:
 
 ```bash
-ros2 lifecycle set /path_manager_lifecycle_node activate
+ros2 lifecycle set /cirtesub/path_manager_lifecycle_node activate
 
 ros2 action send_goal /cirtesub/actions/follow_path \
   sura_actions/action/FollowPath \
@@ -315,8 +316,8 @@ ros2 action send_goal /cirtesub/actions/surface \
 GoToDepth sí es lifecycle:
 
 ```bash
-ros2 lifecycle set /go_to_depth_lifecycle_action_node configure
-ros2 lifecycle set /go_to_depth_lifecycle_action_node activate
+ros2 lifecycle set /cirtesub/go_to_depth_lifecycle_action_node configure
+ros2 lifecycle set /cirtesub/go_to_depth_lifecycle_action_node activate
 ros2 action send_goal /cirtesub/actions/go_to_depth \
   sura_actions/action/GoToDepth \
   "{target_depth: 2.0, depth_tolerance: 0.1, timeout: 30.0}" \

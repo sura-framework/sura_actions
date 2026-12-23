@@ -1,4 +1,4 @@
-orbit_point_lifecycle_action_node:
+/**/orbit_point_lifecycle_action_node:
   ros__parameters:
     frame_id: world_ned
     planned_radius: 2.0

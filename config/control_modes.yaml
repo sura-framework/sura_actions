@@ -1,4 +1,4 @@
-sura_control_manager_node:
+/**/sura_control_manager_node:
   ros__parameters:
     robot_namespace: sura
     controller_manager: /sura/controller/controller_manager

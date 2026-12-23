@@ -1,4 +1,4 @@
-go_to_pose_usv_lifecycle_action_node:
+/**/go_to_pose_usv_lifecycle_action_node:
   ros__parameters:
     frame_id: world_ned
     defaults:

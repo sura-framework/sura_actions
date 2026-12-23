@@ -1,4 +1,4 @@
-path_follower_usv_lifecycle_node:
+/**/path_follower_usv_lifecycle_node:
   ros__parameters:
     frame_id: world_ned
     defaults:

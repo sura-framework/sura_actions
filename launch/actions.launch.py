@@ -143,6 +143,7 @@ def generate_launch_description():
                 package="sura_actions",
                 executable="sura_control_manager_node",
                 name="sura_control_manager_node",
+                namespace=robot_namespace,
                 output="screen",
                 parameters=[
                     control_modes_file,
@@ -158,6 +159,7 @@ def generate_launch_description():
                 executable="surface_action_node",
                 condition=is_auv,
                 name="surface_action_node",
+                namespace=robot_namespace,
                 output="screen",
                 parameters=[
                     {
@@ -194,7 +196,7 @@ def generate_launch_description():
                 executable="go_to_depth_lifecycle_action_node",
                 condition=is_auv,
                 name="go_to_depth_lifecycle_action_node",
-                namespace="",
+                namespace=robot_namespace,
                 output="screen",
                 parameters=[
                     {
@@ -231,7 +233,7 @@ def generate_launch_description():
                 executable="go_to_pose_lifecycle_action_node",
                 condition=is_auv,
                 name="go_to_pose_lifecycle_action_node",
-                namespace="",
+                namespace=robot_namespace,
                 output="screen",
                 parameters=[
                     go_to_pose_config_file,
@@ -273,7 +275,7 @@ def generate_launch_description():
                 executable="orbit_point_lifecycle_action_node",
                 condition=is_auv,
                 name="orbit_point_lifecycle_action_node",
-                namespace="",
+                namespace=robot_namespace,
                 output="screen",
                 parameters=[
                     LaunchConfiguration("orbit_point_config_file"),
@@ -297,7 +299,7 @@ def generate_launch_description():
                 executable="path_manager_lifecycle_node",
                 condition=is_auv,
                 name="path_manager_lifecycle_node",
-                namespace="",
+                namespace=robot_namespace,
                 output="screen",
                 parameters=[
                     path_manager_config_file,
@@ -320,7 +322,7 @@ def generate_launch_description():
                 package="sura_actions",
                 executable=executable,
                 name=executable,
-                namespace="",
+                namespace=robot_namespace,
                 condition=is_usv,
                 output="screen",
                 parameters=[

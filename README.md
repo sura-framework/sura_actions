@@ -14,7 +14,7 @@ siempre esto en cada terminal nueva:
 
 ```bash
 cd ~/sura_blueboat_ws
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 source install/setup.bash
 ```
 
@@ -341,7 +341,7 @@ Si aparece `The passed action/service type is invalid`, vuelve a cargar el
 workspace en esa misma terminal:
 
 ```bash
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 source ~/sura_blueboat_ws/install/setup.bash
 ```
 

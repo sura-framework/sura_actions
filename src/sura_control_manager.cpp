@@ -41,12 +41,12 @@ SuraControlManager::SuraControlManager(const rclcpp::NodeOptions & options)
 
   list_controllers_client_ = this->create_client<ListControllers>(
     controller_manager_ + "/list_controllers",
-    rmw_qos_profile_services_default,
+    rclcpp::ServicesQoS(),
     switch_client_callback_group_);
 
   switch_controller_client_ = this->create_client<SwitchController>(
     controller_manager_ + "/" + switch_service_name_,
-    rmw_qos_profile_services_default,
+    rclcpp::ServicesQoS(),
     switch_client_callback_group_);
 
   set_mode_srv_ = this->create_service<SetControlMode>(
@@ -56,7 +56,7 @@ SuraControlManager::SuraControlManager(const rclcpp::NodeOptions & options)
       this,
       std::placeholders::_1,
       std::placeholders::_2),
-    rmw_qos_profile_services_default,
+    rclcpp::ServicesQoS(),
     set_mode_callback_group_);
 
   RCLCPP_INFO(

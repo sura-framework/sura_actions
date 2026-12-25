@@ -4,6 +4,7 @@ uint8 SURFACE=2
 uint8 HOLD_POSITION=3
 uint8 EMERGENCY_STOP=4
 uint8 BODY_VELOCITY=5
+uint8 HOLD_POSITION_MPC=6
 
 uint8 mode
 string reason

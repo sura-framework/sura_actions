@@ -56,6 +56,16 @@ sura_control_manager_node:
       - mpc_4dof
       - thruster_test_controller
 
+    modes.hold_position_mpc.activate:
+      - body_force
+      - mpc_4dof
+    modes.hold_position_mpc.deactivate:
+      - position_hold
+      - body_velocity
+      - stabilize
+      - depth_hold
+      - thruster_test_controller
+
     modes.emergency_stop.deactivate:
       - body_force
       - position_hold

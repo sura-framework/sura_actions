@@ -262,6 +262,11 @@ void SuraControlManager::loadModeConfigs()
     {"body_force", "body_velocity", "depth_hold"},
     {"position_hold", "stabilize", "mpc_4dof", "thruster_test_controller"});
   load_mode(
+    SetControlMode::Request::HOLD_POSITION_MPC,
+    "hold_position_mpc",
+    {"body_force", "mpc_4dof"},
+    {"position_hold", "body_velocity", "stabilize", "depth_hold", "thruster_test_controller"});
+  load_mode(
     SetControlMode::Request::EMERGENCY_STOP,
     "emergency_stop",
     {},
@@ -298,6 +303,8 @@ std::string SuraControlManager::modeName(uint8_t mode)
       return "EMERGENCY_STOP";
     case SetControlMode::Request::BODY_VELOCITY:
       return "BODY_VELOCITY";
+    case SetControlMode::Request::HOLD_POSITION_MPC:
+      return "HOLD_POSITION_MPC";
     default:
       return "UNKNOWN";
   }
